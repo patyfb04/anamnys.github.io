@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anamnys | Site em construção</title>
+    <meta
+      name="description"
+      content="Anamnys: documentação clínica para psicólogas e psicólogos. Nosso site está em construção."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Public Sans";
+        src: url("assets/fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+
+      /* Colors from packages/shared/src/styles/theme.css */
+      :root {
+        --ink: #1a0064;
+        --brand: #4421c2;
+        --brand-hover: #5a3fd8;
+        --brand-soft: #c8bfff;
+        --text: #484555;
+        --guide: #dcd8e8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        color: var(--ink);
+        font: 400 17px/1.6 "Public Sans", system-ui, sans-serif;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 1224px;
+        margin: 0 auto;
+        padding-inline: clamp(24px, 4vw, 32px);
+      }
+
+      header {
+        padding-block: clamp(28px, 5vh, 48px) 0;
+      }
+
+      .logo {
+        --w: clamp(190px, 20vw, 248px);
+        display: block;
+        width: var(--w);
+        height: auto;
+        /* The PNG has a 4% transparent margin; pull it to the text edge. */
+        margin-left: calc(var(--w) * -0.04);
+      }
+
+      main {
+        flex: 1 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+        gap: clamp(40px, 6vw, 72px);
+        align-items: center;
+        padding-block: clamp(40px, 6vh, 72px);
+      }
+
+      h1 {
+        font: 700 clamp(40px, 5.6vw, 78px) / 1.05 "Manrope", system-ui, sans-serif;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      .lead {
+        max-width: 520px;
+        margin-top: 28px;
+        color: var(--text);
+        font-size: clamp(18px, 1.5vw, 20px);
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .button {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 15px 28px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.15s;
+      }
+
+      .button:hover {
+        background: var(--brand-hover);
+      }
+
+      .button:focus-visible {
+        outline: 3px solid var(--brand-soft);
+        outline-offset: 3px;
+      }
+
+      .icon {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      footer {
+        background: var(--ink);
+        color: var(--brand-soft);
+        font-size: 14px;
+      }
+
+      footer .wrap {
+        padding-block: 24px;
+      }
+
+      @media (max-width: 700px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 56px;
+        }
+
+        .icon {
+          width: min(72%, 300px);
+        }
+      }
+
+      /* The icon gets built once: strokes draw, nodes appear, the fill rises. */
+      .draw {
+        stroke-dasharray: 1;
+        animation: draw 0.6s ease-out var(--d, 0s) backwards;
+      }
+
+      .node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pop 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) var(--d, 0s) backwards;
+      }
+
+      .rise {
+        animation: rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s backwards;
+      }
+
+      @keyframes draw {
+        from {
+          stroke-dashoffset: 1;
+        }
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+      }
+
+      @keyframes rise {
+        from {
+          transform: translateY(560px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .draw,
+        .node,
+        .rise {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <img class="logo" src="assets/anamnys.png" alt="Anamnys" width="800" height="145" />
+    </header>
+
+    <main class="wrap">
+      <div>
+        <h1>Nosso site está em construção.</h1>
+        <p class="lead">
+          O Anamnys é um software de documentação clínica para psicólogas e psicólogos. Menos
+          papelada, mais paciente. O site completo está a caminho. Até lá, fale com a gente por
+          <span class="nowrap">e-mail</span>.
+        </p>
+        <a class="button" href="mailto:info@anamnys.com">info@anamnys.com</a>
+      </div>
+
+      <svg
+        class="icon"
+        viewBox="-60 -60 990 1250"
+        fill="none"
+        role="img"
+        aria-label="Ícone do Anamnys preenchido pela metade, como se ainda estivesse em construção"
+      >
+        <defs>
+          <path
+            id="sheet"
+            d="M145 20H600Q650 20 686 56L814 184Q850 220 850 270V983A125 125 0 0 1 725 1108H145A125 125 0 0 1 20 983V145A125 125 0 0 1 145 20Z"
+          />
+          <clipPath id="sheet-clip"><use href="#sheet" /></clipPath>
+          <clipPath id="built"><rect class="rise" x="0" y="572" width="880" height="560" /></clipPath>
+
+          <!-- Drawn twice: lavender above the fill line, white below it. -->
+          <g id="marks" stroke-linecap="round">
+            <g stroke-width="38">
+              <path class="draw" pathLength="1" d="M190 193H513" />
+              <path class="draw" pathLength="1" style="--d: 0.1s" d="M190 275H513" />
+              <path class="draw" pathLength="1" style="--d: 0.5s" d="M190 872H680" />
+              <path class="draw" pathLength="1" style="--d: 0.6s" d="M190 954H520" />
+            </g>
+            <g stroke-width="32" stroke-linecap="butt">
+              <path d="M427 495V420M488 511L533 465M505 572H578M427 650V726M366 633L320 678M349 572H276" />
+            </g>
+            <path stroke-width="32" d="M322 467L338 483M531 676L516 661" />
+            <circle class="node" style="--d: 0.2s" cx="427" cy="572" r="62" stroke-width="52" />
+            <g stroke-width="33">
+              <circle class="node" style="--d: 0.4s" cx="427" cy="377" r="31" />
+              <circle class="node" style="--d: 0.46s" cx="563" cy="435" r="31" />
+              <circle class="node" style="--d: 0.52s" cx="622" cy="572" r="31" />
+              <circle class="node" style="--d: 0.58s" cx="563" cy="708" r="31" />
+              <circle class="node" style="--d: 0.64s" cx="427" cy="768" r="31" />
+              <circle class="node" style="--d: 0.7s" cx="290" cy="708" r="31" />
+              <circle class="node" style="--d: 0.76s" cx="232" cy="572" r="31" />
+              <circle class="node" style="--d: 0.82s" cx="290" cy="435" r="31" />
+            </g>
+          </g>
+        </defs>
+
+        <path
+          stroke="var(--guide)"
+          stroke-width="2.5"
+          d="M20 -60V1190M427 -60V1190M850 -60V1190M-60 20H930M-60 572H930M-60 1108H930"
+        />
+
+        <g clip-path="url(#sheet-clip)">
+          <path fill="var(--brand-soft)" d="M583 0V205Q583 268 646 268H880V0Z" />
+        </g>
+        <use href="#marks" stroke="var(--brand-soft)" />
+
+        <use href="#sheet" stroke="var(--brand)" stroke-width="7" stroke-dasharray="24 15" />
+
+        <g clip-path="url(#built)">
+          <use href="#sheet" fill="var(--brand)" stroke="var(--brand)" stroke-width="7" />
+          <use href="#marks" stroke="#fff" />
+        </g>
+      </svg>
+    </main>
+
+    <footer>
+      <div class="wrap">© 2026 Anamnys</div>
+    </footer>
+  </body>
+</html>
