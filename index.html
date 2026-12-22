@@ -6,7 +6,7 @@
     <title>Anamnys | Site em construção</title>
     <meta
       name="description"
-      content="Anamnys: documentação clínica para psicólogas e psicólogos. Nosso site está em construção."
+      content="O consultório inteiro em um só sistema, para psicólogas e psicólogos: da agenda ao financeiro, com registros que você consegue rastrear. Site em construção."
     />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -34,19 +34,20 @@
         --guide: #dcd8e8;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
         margin: 0;
       }
 
       body {
-        min-height: 100vh;
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
         background: #fff;
         color: var(--ink);
-        font: 400 17px/1.6 "Public Sans", system-ui, sans-serif;
+        font:
+          400 17px/1.6 "Public Sans",
+          system-ui,
+          sans-serif;
       }
 
       .wrap {
@@ -69,7 +70,15 @@
         margin-left: calc(var(--w) * -0.04);
       }
 
-      main {
+      /* Header and hero fill the first screen; the next section shows below the fold. */
+      .first {
+        display: flex;
+        flex-direction: column;
+        min-height: 92vh;
+        min-height: 92svh;
+      }
+
+      .hero {
         flex: 1 0 auto;
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
@@ -79,7 +88,10 @@
       }
 
       h1 {
-        font: 700 clamp(40px, 5.6vw, 78px) / 1.05 "Manrope", system-ui, sans-serif;
+        font:
+          700 clamp(40px, 5.6vw, 78px) / 1.05 "Manrope",
+          system-ui,
+          sans-serif;
         letter-spacing: -0.04em;
         text-wrap: balance;
       }
@@ -91,13 +103,16 @@
         font-size: clamp(18px, 1.5vw, 20px);
       }
 
-      .nowrap {
-        white-space: nowrap;
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 28px;
+        align-items: center;
+        margin-top: 40px;
       }
 
       .button {
         display: inline-block;
-        margin-top: 40px;
         padding: 15px 28px;
         border-radius: 999px;
         background: var(--brand);
@@ -111,6 +126,17 @@
         background: var(--brand-hover);
       }
 
+      .more {
+        color: var(--brand);
+        font-weight: 600;
+        text-underline-offset: 0.25em;
+      }
+
+      .more:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      .more:focus-visible,
       .button:focus-visible {
         outline: 3px solid var(--brand-soft);
         outline-offset: 3px;
@@ -122,18 +148,88 @@
         height: auto;
       }
 
+      h2 {
+        font:
+          700 clamp(32px, 3.9vw, 52px) / 1.1 "Manrope",
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      .section {
+        padding-block: clamp(72px, 10vw, 128px);
+      }
+
+      .beyond {
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .limits {
+        background: #f2f0fb;
+      }
+
+      .beyond .wrap,
+      .limits .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px 96px;
+        align-items: start;
+      }
+
+      .limits p {
+        color: var(--text);
+        font-size: 18px;
+      }
+
+      .beyond p {
+        color: var(--brand-soft);
+        font-size: clamp(18px, 1.6vw, 21px);
+      }
+
+      .beyond .note {
+        font-size: 15px;
+      }
+
+      .beyond p + p,
+      .limits p + p {
+        margin-top: 16px;
+      }
+
       footer {
         background: var(--ink);
         color: var(--brand-soft);
-        font-size: 14px;
       }
 
       footer .wrap {
-        padding-block: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 32px;
+        justify-content: space-between;
+        padding-block: 32px;
+        font-size: 15px;
+      }
+
+      footer a {
+        color: #fff;
+        text-underline-offset: 0.25em;
+      }
+
+      footer a:focus-visible {
+        outline: 3px solid var(--brand-soft);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 900px) {
+        .beyond .wrap,
+        .limits .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       @media (max-width: 700px) {
-        main {
+        .hero {
           grid-template-columns: minmax(0, 1fr);
           gap: 56px;
         }
@@ -187,84 +283,136 @@
     </style>
   </head>
   <body>
-    <header class="wrap">
-      <img class="logo" src="assets/anamnys.png" alt="Anamnys" width="800" height="145" />
-    </header>
+    <div class="first">
+      <header class="wrap">
+        <img class="logo" src="assets/anamnys.png" alt="Anamnys" width="800" height="145" />
+      </header>
 
-    <main class="wrap">
-      <div>
-        <h1>Nosso site está em construção.</h1>
-        <p class="lead">
-          O Anamnys é um software de documentação clínica para psicólogas e psicólogos. Menos
-          papelada, mais paciente. O site completo está a caminho. Até lá, fale com a gente por
-          <span class="nowrap">e-mail</span>.
-        </p>
-        <a class="button" href="mailto:info@anamnys.com">info@anamnys.com</a>
-      </div>
+      <div class="wrap hero">
+        <div>
+          <h1>Nosso site está em construção.</h1>
+          <p class="lead">
+            Vem aí o consultório inteiro em um só sistema, para psicólogas e psicólogos. Atenda por
+            vídeo, transforme a sessão em nota, emita laudos, fature convênios e acompanhe o
+            financeiro.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="mailto:info@anamnys.com?subject=Quero%20saber%20quando%20o%20Anamnys%20abrir"
+              >Quero saber quando abrir</a
+            >
+            <a class="more" href="mailto:info@anamnys.com">info@anamnys.com</a>
+          </div>
+        </div>
 
-      <svg
-        class="icon"
-        viewBox="-60 -60 990 1250"
-        fill="none"
-        role="img"
-        aria-label="Ícone do Anamnys preenchido pela metade, como se ainda estivesse em construção"
-      >
-        <defs>
+        <svg
+          class="icon"
+          viewBox="-60 -60 990 1250"
+          fill="none"
+          role="img"
+          aria-label="Ícone do Anamnys preenchido pela metade, como se ainda estivesse em construção"
+        >
+          <defs>
+            <path
+              id="sheet"
+              d="M145 20H600Q650 20 686 56L814 184Q850 220 850 270V983A125 125 0 0 1 725 1108H145A125 125 0 0 1 20 983V145A125 125 0 0 1 145 20Z"
+            />
+            <clipPath id="sheet-clip"><use href="#sheet" /></clipPath>
+            <clipPath id="built">
+              <rect class="rise" x="0" y="572" width="880" height="560" />
+            </clipPath>
+
+            <!-- Drawn twice: lavender above the fill line, white below it. -->
+            <g id="marks" stroke-linecap="round">
+              <g stroke-width="38">
+                <path class="draw" pathLength="1" d="M190 193H513" />
+                <path class="draw" pathLength="1" style="--d: 0.1s" d="M190 275H513" />
+                <path class="draw" pathLength="1" style="--d: 0.5s" d="M190 872H680" />
+                <path class="draw" pathLength="1" style="--d: 0.6s" d="M190 954H520" />
+              </g>
+              <g stroke-width="32" stroke-linecap="butt">
+                <path
+                  d="M427 495V420M488 511L533 465M505 572H578M427 650V726M366 633L320 678M349 572H276"
+                />
+              </g>
+              <path stroke-width="32" d="M322 467L338 483M531 676L516 661" />
+              <circle class="node" style="--d: 0.2s" cx="427" cy="572" r="62" stroke-width="52" />
+              <g stroke-width="33">
+                <circle class="node" style="--d: 0.4s" cx="427" cy="377" r="31" />
+                <circle class="node" style="--d: 0.46s" cx="563" cy="435" r="31" />
+                <circle class="node" style="--d: 0.52s" cx="622" cy="572" r="31" />
+                <circle class="node" style="--d: 0.58s" cx="563" cy="708" r="31" />
+                <circle class="node" style="--d: 0.64s" cx="427" cy="768" r="31" />
+                <circle class="node" style="--d: 0.7s" cx="290" cy="708" r="31" />
+                <circle class="node" style="--d: 0.76s" cx="232" cy="572" r="31" />
+                <circle class="node" style="--d: 0.82s" cx="290" cy="435" r="31" />
+              </g>
+            </g>
+          </defs>
+
           <path
-            id="sheet"
-            d="M145 20H600Q650 20 686 56L814 184Q850 220 850 270V983A125 125 0 0 1 725 1108H145A125 125 0 0 1 20 983V145A125 125 0 0 1 145 20Z"
+            stroke="var(--guide)"
+            stroke-width="2.5"
+            d="M20 -60V1190M427 -60V1190M850 -60V1190M-60 20H930M-60 572H930M-60 1108H930"
           />
-          <clipPath id="sheet-clip"><use href="#sheet" /></clipPath>
-          <clipPath id="built"><rect class="rise" x="0" y="572" width="880" height="560" /></clipPath>
 
-          <!-- Drawn twice: lavender above the fill line, white below it. -->
-          <g id="marks" stroke-linecap="round">
-            <g stroke-width="38">
-              <path class="draw" pathLength="1" d="M190 193H513" />
-              <path class="draw" pathLength="1" style="--d: 0.1s" d="M190 275H513" />
-              <path class="draw" pathLength="1" style="--d: 0.5s" d="M190 872H680" />
-              <path class="draw" pathLength="1" style="--d: 0.6s" d="M190 954H520" />
-            </g>
-            <g stroke-width="32" stroke-linecap="butt">
-              <path d="M427 495V420M488 511L533 465M505 572H578M427 650V726M366 633L320 678M349 572H276" />
-            </g>
-            <path stroke-width="32" d="M322 467L338 483M531 676L516 661" />
-            <circle class="node" style="--d: 0.2s" cx="427" cy="572" r="62" stroke-width="52" />
-            <g stroke-width="33">
-              <circle class="node" style="--d: 0.4s" cx="427" cy="377" r="31" />
-              <circle class="node" style="--d: 0.46s" cx="563" cy="435" r="31" />
-              <circle class="node" style="--d: 0.52s" cx="622" cy="572" r="31" />
-              <circle class="node" style="--d: 0.58s" cx="563" cy="708" r="31" />
-              <circle class="node" style="--d: 0.64s" cx="427" cy="768" r="31" />
-              <circle class="node" style="--d: 0.7s" cx="290" cy="708" r="31" />
-              <circle class="node" style="--d: 0.76s" cx="232" cy="572" r="31" />
-              <circle class="node" style="--d: 0.82s" cx="290" cy="435" r="31" />
-            </g>
+          <g clip-path="url(#sheet-clip)">
+            <path fill="var(--brand-soft)" d="M583 0V205Q583 268 646 268H880V0Z" />
           </g>
-        </defs>
+          <use href="#marks" stroke="var(--brand-soft)" />
 
-        <path
-          stroke="var(--guide)"
-          stroke-width="2.5"
-          d="M20 -60V1190M427 -60V1190M850 -60V1190M-60 20H930M-60 572H930M-60 1108H930"
-        />
+          <use href="#sheet" stroke="var(--brand)" stroke-width="7" stroke-dasharray="24 15" />
 
-        <g clip-path="url(#sheet-clip)">
-          <path fill="var(--brand-soft)" d="M583 0V205Q583 268 646 268H880V0Z" />
-        </g>
-        <use href="#marks" stroke="var(--brand-soft)" />
+          <g clip-path="url(#built)">
+            <use href="#sheet" fill="var(--brand)" stroke="var(--brand)" stroke-width="7" />
+            <use href="#marks" stroke="#fff" />
+          </g>
+        </svg>
+      </div>
+    </div>
 
-        <use href="#sheet" stroke="var(--brand)" stroke-width="7" stroke-dasharray="24 15" />
+    <main>
+      <section class="beyond section">
+        <div class="wrap">
+          <h2>Transcrever a sessão é só o começo.</h2>
+          <div>
+            <p>
+              O Anamnys cuida do que vem antes e do que vem depois: a agenda, o atendimento, os
+              documentos, a história de cada caso, o convênio e o pagamento. Tudo ligado, para você
+              não precisar juntar as peças.
+            </p>
+            <p>
+              E quando alguém pedir um registro, você consegue mostrar o que foi assinado, quando
+              foi assinado e se algo mudou desde então.
+            </p>
+            <p class="note">Os recursos variam conforme o plano.</p>
+          </div>
+        </div>
+      </section>
 
-        <g clip-path="url(#built)">
-          <use href="#sheet" fill="var(--brand)" stroke="var(--brand)" stroke-width="7" />
-          <use href="#marks" stroke="#fff" />
-        </g>
-      </svg>
+      <section class="limits section">
+        <div class="wrap">
+          <h2>A IA organiza. Quem conclui é você.</h2>
+          <div>
+            <p>
+              A IA transcreve, organiza e localiza o que você registrou. Ela não diagnostica, não
+              interpreta e não assina. Nada vira registro sem a sua revisão.
+            </p>
+            <p>
+              E ela roda na nossa própria infraestrutura: nenhum fornecedor externo de IA recebe
+              dados dos seus pacientes.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
-      <div class="wrap">© 2026 Anamnys</div>
+      <div class="wrap">
+        <span>© 2026 Anamnys. Menos papelada. Mais paciente.</span>
+        <a href="mailto:info@anamnys.com">info@anamnys.com</a>
+      </div>
     </footer>
   </body>
 </html>
