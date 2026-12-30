@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anamnys | Site em construção</title>
+    <title>Anamnys Flow | Site em construção</title>
     <meta
       name="description"
       content="O consultório inteiro em um só sistema, para psicólogas e psicólogos: da agenda ao financeiro, com registros que você consegue rastrear. Site em construção."
@@ -62,12 +62,9 @@
       }
 
       .logo {
-        --w: clamp(232px, 22vw, 296px);
         display: block;
-        width: var(--w);
+        width: clamp(232px, 22vw, 296px);
         height: auto;
-        /* The PNG has a 12% transparent margin; pull it to the text edge. */
-        margin-left: calc(var(--w) * -0.1175);
       }
 
       /* Header and hero fill the first screen; the next section shows below the fold. */
@@ -330,7 +327,7 @@
   <body>
     <div class="first">
       <header class="wrap">
-        <img class="logo" src="assets/logo.png" alt="Anamnys" width="800" height="145" />
+        <img class="logo" src="assets/logo.png" alt="Anamnys Flow" width="690" height="98" />
       </header>
 
       <div class="wrap hero">
@@ -373,7 +370,7 @@
           viewBox="-60 -60 990 1250"
           fill="none"
           role="img"
-          aria-label="Ícone do Anamnys preenchido pela metade, como se ainda estivesse em construção"
+          aria-label="Ícone do Anamnys Flow preenchido pela metade, como se ainda estivesse em construção"
         >
           <defs>
             <path
@@ -440,7 +437,7 @@
           <h2>Você cuida do caso. Nós, da forma.</h2>
           <div>
             <p>
-              Transcrever a sessão é só o começo. O Anamnys acompanha o que vem antes e o que vem
+              Transcrever a sessão é só o começo. O Anamnys Flow acompanha o que vem antes e o que vem
               depois: a agenda, o atendimento, os documentos, a história de cada caso, o convênio e
               o pagamento. Tudo ligado, para você não precisar juntar as peças.
             </p>
@@ -472,7 +469,7 @@
 
     <footer>
       <div class="wrap">
-        <span>© 2026 Anamnys. Você cuida do caso. Nós, da forma.</span>
+        <span>© 2026 Anamnys Flow. Você cuida do caso. Nós, da forma.</span>
         <a href="mailto:info@anamnys.com">info@anamnys.com</a>
       </div>
     </footer>
@@ -494,7 +491,7 @@
             body: new URLSearchParams(new FormData(form)),
           });
           form.hidden = true;
-          status.textContent = "Pedido enviado. Vamos escrever para você quando o Anamnys abrir.";
+          status.textContent = "Pedido enviado. Vamos escrever para você quando o Anamnys Flow abrir.";
           status.focus();
         } catch {
           status.innerHTML =
